@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratorio de Costos — Preparación Intensiva de Parcial</title>
+  <style>
+    :root {
+      --primary: #14532d;
+      --primary-light: #166534;
+      --primary-bg: #f0fdf4;
+      --accent: #f59e0b;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 12px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    header {
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo-badge {
+      width: 48px;
+      height: 48px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+    .brand p { font-size: 0.85rem; color: var(--muted); }
+    .status-pill {
+      background: var(--primary-bg);
+      color: var(--primary);
+      border: 1px solid #bbf7d0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; }
+
+    /* Nav Bar for subviews */
+    .sub-nav {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: #f9fafb;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+    .sub-nav.active { display: flex; }
+    .btn-back {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+    .btn-back:hover { background: #f3f4f6; }
+    .section-title-bar { font-weight: 700; font-size: 0.95rem; color: var(--primary); }
+
+    /* Main Menu Grid */
+    .menu-grid {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 480px) {
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+    .menu-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      position: relative;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+    .menu-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(20, 83, 45, 0.08);
+    }
+    .menu-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .menu-label { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+    .menu-sub { font-size: 0.78rem; color: var(--muted); display: block; margin-top: 2px; }
+    .badge-live {
+      position: absolute;
+      top: -8px;
+      right: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .cta-banner {
+      margin: 0 20px 20px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 16px 20px;
+      width: calc(100% - 40px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s;
+    }
+    .cta-banner:hover { background: var(--primary-light); }
+
+    /* Views */
+    .view-section { display: none; padding: 20px; }
+    .view-section.active { display: block; }
+
+    .card-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+    .card-box h3 { font-size: 1rem; color: var(--primary); margin-bottom: 8px; }
+    .card-box p, .card-box li { font-size: 0.9rem; color: #374151; }
+    .card-box ul { padding-left: 18px; margin-top: 6px; }
+    .tag-capture {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .formula-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+      margin: 8px 0;
+      border-radius: 0 8px 8px 0;
+      color: #0f172a;
+      font-weight: 600;
+    }
+    .step-list { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 10px; }
+    .step-item { font-size: 0.88rem; margin-bottom: 6px; }
+    .result-highlight {
+      background: var(--primary-bg);
+      color: var(--primary);
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+
+    /* Interactive Inputs */
+    .input-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+    @media (max-width: 480px) { .input-grid { grid-template-columns: 1fr; } }
+    .field label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .field input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    /* Quiz */
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .quiz-option:hover { background: #f9fafb; border-color: #9ca3af; }
+    .quiz-option.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .quiz-option.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .quiz-feedback { margin-top: 10px; font-size: 0.86rem; padding: 10px; border-radius: 10px; display: none; }
+
+    /* Search & Filter */
+    .search-bar {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Tutor Local Assistant */
+    .chat-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: #f9fafb;
+      max-height: 340px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+    .msg { padding: 10px 12px; border-radius: 12px; margin-bottom: 10px; font-size: 0.9rem; }
+    .msg.bot { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .msg.user { background: var(--primary); color: #fff; margin-left: 24px; }
+    .quick-qs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .quick-btn {
+      background: var(--primary-bg);
+      color: var(--primary);
+      border: 1px solid #bbf7d0;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chat-input-row { display: flex; gap: 8px; }
+    .chat-input-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.92rem;
+    }
+    .btn-send {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #fafafa;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo-badge">$</div>
+        <div>
+          <h1>Laboratorio de Costos</h1>
+          <p>Preparación Intensiva de Parcial</p>
+        </div>
+      </div>
+      <div class="status-pill"><span class="dot"></span> Actualizado</div>
+    </header>
+
+    <div id="subNav" class="sub-nav">
+      <button class="btn-back" onclick="showMenu()">← Volver al Menú</button>
+      <span id="sectionTitleBar" class="section-title-bar">Sección</span>
+    </div>
+
+    <!-- MAIN MENU -->
+    <div id="menuView">
+      <div class="menu-grid">
+        <button class="menu-card" onclick="openSection('teoria', '1. Guía Teórica')">
+          <span class="menu-icon">📘</span>
+          <div>
+            <span class="menu-label">1. Guía Teórica</span>
+            <span class="menu-sub">Conceptos clave y sistemas</span>
+          </div>
+        </button>
+
+        <button class="menu-card" onclick="openSection('casos', '2. 8 Casos Resueltos')">
+          <span class="menu-icon">🧮</span>
+          <div>
+            <span class="menu-label">2. 8 Casos Resueltos</span>
+            <span class="menu-sub">Tus 3 capturas + 5 de parcial</span>
+          </div>
+        </button>
+
+        <button class="menu-card" onclick="openSection('vivo', '3. Laboratorio Vivo')">
+          <span class="menu-icon">🧪</span>
+          <div>
+            <span class="menu-label">3. Laboratorio Vivo</span>
+            <span class="menu-sub">Calculadoras interactivas</span>
+          </div>
+        </button>
+
+        <button class="menu-card" onclick="openSection('simulacro', '4. Simulacro Práctico')">
+          <span class="menu-icon">🎯</span>
+          <div>
+            <span class="menu-label">4. Simulacro Práctico</span>
+            <span class="menu-sub">8 preguntas tipo examen</span>
+          </div>
+        </button>
+
+        <button class="menu-card" onclick="openSection('consejos', '5. 5 Consejos Examen')">
+          <span class="menu-icon">🛡️</span>
+          <div>
+            <span class="menu-label">5. 5 Consejos Examen</span>
+            <span class="menu-sub">Evita trampas comunes</span>
+          </div>
+        </button>
+
+        <button class="menu-card" onclick="openSection('formulas', '6. Formulario Completo')">
+          <span class="menu-icon">📐</span>
+          <div>
+            <span class="menu-label">6. Formulario Completo</span>
+            <span class="menu-sub">Todas las fórmulas y siglas</span>
+          </div>
+        </button>
+      </div>
+
+      <button class="cta-banner" onclick="openSection('tutor', '7. Asistente de Dudas')">
+        <span>✨</span>
+        <span>¿Tienes dudas sobre alguna captura o fórmula? Consulta aquí</span>
+      </button>
+    </div>
+
+    <!-- 1. GUIA TEORICA -->
+    <div id="view-teoria" class="view-section">
+      <div class="card-box">
+        <h3>1. Elementos del Costo de Producción</h3>
+        <p>Todo producto fabricado se compone de tres elementos básicos:</p>
+        <ul>
+          <li><strong>MPD (Materia Prima Directa):</strong> Materiales principales identificables en el producto (ej. tela para camisas).</li>
+          <li><strong>MOD (Mano de Obra Directa):</strong> Salarios de operarios que transforman directamente la materia prima.</li>
+          <li><strong>CIF (Costos Indirectos de Fabricación):</strong> Costos necesarios en fábrica que no se asignan directamente (arriendo de planta, servicios, depreciación de maquinaria, supervisión).</li>
+        </ul>
+      </div>
+
+      <div class="card-box">
+        <h3>2. Costeo Absorbente vs. Costeo Variable</h3>
+        <ul>
+          <li><strong>Costeo Absorbente (Total):</strong> El costo unitario de producción incluye MPD + MOD + CIF Variables + <strong>CIF Fijos</strong>. Los CIF fijos totales se dividen entre las <em>unidades producidas</em>.</li>
+          <li><strong>Costeo Variable (Directo):</strong> Solo incluye costos variables en el producto. Los CIF fijos se llevan completos como gasto del período.</li>
+        </ul>
+      </div>
+
+      <div class="card-box">
+        <h3>3. Estructura del Estado de Resultados</h3>
+        <p>Permite medir la rentabilidad operacional del período:</p>
+        <div class="formula-box">
+          Ventas Netas<br>
+          (-) Costo de Ventas<br>
+          (=) Utilidad Bruta<br>
+          (-) Gastos Operacionales (Administración y Ventas)<br>
+          (=) Utilidad Operacional
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>4. Sistema Periódico de Inventarios</h3>
+        <p>Calcula el Costo de Ventas mediante juego de inventarios al final del período:</p>
+        <ul>
+          <li>Primero se halla el <strong>Costo de Producción</strong> (MPD + MOD + CIF).</li>
+          <li>Luego se ajusta con inventarios en proceso (<strong>IIPP</strong> y <strong>IFPP</strong>) para obtener el <strong>Costo de Productos Terminados (CPT)</strong>.</li>
+          <li>Por último se ajusta con inventarios terminados (<strong>IIPT</strong> y <strong>IFPT</strong>) para hallar el <strong>Costo de Ventas</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 2. CASOS RESUELTOS -->
+    <div id="view-casos" class="view-casos view-section">
+      <div class="card-box">
+        <span class="tag-capture">★ Ejercicio de tus capturas — Tema 1: Costeo Absorbente</span>
+        <h3>Caso 1: Camisas bajo Costeo Absorbente</h3>
+        <p><strong>Enunciado:</strong> Una empresa produce 9.000 camisas y vende 8.000. Cada camisa gasta $10 de costo primo (MPD + MOD) y los CIF fijos mensuales son $18.000. ¿Cuál es el Costo de Ventas bajo costeo absorbente?</p>
+        <div class="step-list">
+          <div class="step-item"><strong>Paso 1 (CIF fijo unitario):</strong> $18.000 ÷ 9.000 unidades producidas = <strong>$2 / camisa</strong>.</div>
+          <div class="step-item"><strong>Paso 2 (Costo unitario total):</strong> $10 (costo primo) + $2 (CIF fijo) = <strong>$12 / camisa</strong>.</div>
+          <div class="step-item"><strong>Paso 3 (Costo de Ventas):</strong> 8.000 unidades vendidas × $12 = <strong>$96.000</strong>.</div>
+        </div>
+        <div class="result-highlight">Respuesta Correcta: C. $96.000</div>
+      </div>
+
+      <div class="card-box">
+        <span class="tag-capture">★ Ejercicio de tus capturas — Tema 1: Estado de Resultados</span>
+        <h3>Caso 2: Utilidad Operacional del Mes</h3>
+        <p><strong>Enunciado:</strong> Se produjeron 10.000 unidades y se vendieron 9.500 a $2.500 c/u (costo unitario: $2.000). Comisión de venta: $150/unidad vendida; gastos administrativos fijos ANUALES: $1.080.000; gastos de ventas fijos MENSUALES: $90.000. ¿Cuál es la Utilidad Operacional del mes?</p>
+        <div class="step-list">
+          <div class="step-item"><strong>Paso 1 (Ajuste mensual):</strong> Gastos admón. mensuales = $1.080.000 ÷ 12 = <strong>$90.000</strong>.</div>
+          <div class="step-item"><strong>Paso 2 (Utilidad Bruta):</strong> Ventas (9.500 × $2.500 = $23.750.000) − Costo de Ventas (9.500 × $2.000 = $19.000.000) = <strong>$4.750.000</strong>.</div>
+          <div class="step-item"><strong>Paso 3 (Gastos Operacionales):</strong> Comisiones (9.500 × $150 = $1.425.000) + Admón. ($90.000) + Ventas fijos ($90.000) = <strong>$1.605.000</strong>.</div>
+          <div class="step-item"><strong>Paso 4 (Utilidad Operacional):</strong> $4.750.000 − $1.605.000 = <strong>$3.145.000</strong>.</div>
+        </div>
+        <div class="result-highlight">Respuesta Correcta: C. $3.145.000</div>
+      </div>
+
+      <div class="card-box">
+        <span class="tag-capture">★ Ejercicio de tus capturas — Tema 2: Sistema Periódico</span>
+        <h3>Caso 3: Costo de Ventas en Sistema Periódico</h3>
+        <p><strong>Enunciado:</strong> MPD $40.000, MOD $40.000, CIF $25.000, IIPP $12.000, IFPP $12.000, IIPT $10.000 e IFPT $12.000. ¿Cuál es el Costo de Ventas?</p>
+        <div class="step-list">
+          <div class="step-item"><strong>Paso 1 (Costo de Producción):</strong> $40.000 + $40.000 + $25.000 = <strong>$105.000</strong>.</div>
+          <div class="step-item"><strong>Paso 2 (Costo Productos Terminados - CPT):</strong> $105.000 + $12.000 (IIPP) − $12.000 (IFPP) = <strong>$105.000</strong>.</div>
+          <div class="step-item"><strong>Paso 3 (Costo de Ventas):</strong> $105.000 + $10.000 (IIPT) − $12.000 (IFPT) = <strong>$103.000</strong>.</div>
+        </div>
+        <div class="result-highlight">Respuesta Correcta: C. $103.000</div>
+      </div>
+
+      <div class="card-box">
+        <h3>Caso 4: Inventario Final en Costeo Absorbente</h3>
+        <p>Con los datos del Caso 1 (9.000 producidas, 8.000 vendidas, costo unitario absorbente $12), ¿cuál es el valor del Inventario Final?</p>
+        <div class="step-list">
+          <div class="step-item"><strong>Cálculo:</strong> (9.000 − 8.000) = 1.000 unidades en bodega × $12 = <strong>$12.000</strong>.</div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>Caso 5: Costo Primo y Costo de Conversión</h3>
+        <p>Si MPD = $30.000, MOD = $20.000 y CIF = $15.000:</p>
+        <div class="step-list">
+          <div class="step-item"><strong>Costo Primo:</strong> MPD + MOD = $30.000 + $20.000 = <strong>$50.000</strong>.</div>
+          <div class="step-item"><strong>Costo de Conversión:</strong> MOD + CIF = $20.000 + $15.000 = <strong>$35.000</strong>.</div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>Caso 6: Punto de Equilibrio en Unidades</h3>
+        <p>Precio de venta = $50, Costo variable unitario = $30, Costos fijos totales = $40.000.</p>
+        <div class="step-list">
+          <div class="step-item"><strong>Cálculo:</strong> $40.000 ÷ ($50 − $30) = $40.000 ÷ $20 = <strong>2.000 unidades</strong>.</div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>Caso 7: Tasa Predeterminada de CIF</h3>
+        <p>CIF presupuestados = $60.000; Base presupuestada = 12.000 horas máquina.</p>
+        <div class="step-list">
+          <div class="step-item"><strong>Cálculo:</strong> $60.000 ÷ 12.000 h = <strong>$5 por hora máquina</strong>.</div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>Caso 8: Materia Prima Consumida</h3>
+        <p>Inventario inicial MPD = $8.000, Compras netas = $42.000, Inventario final MPD = $10.000.</p>
+        <div class="step-list">
+          <div class="step-item"><strong>Cálculo:</strong> $8.000 + $42.000 − $10.000 = <strong>$40.000</strong>.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. LABORATORIO VIVO -->
+    <div id="view-vivo" class="view-section">
+      <div class="card-box">
+        <h3>Simulador 1: Costeo Absorbente</h3>
+        <div class="input-grid">
+          <div class="field"><label>Unidades Producidas</label><input type="number" id="s1_prod" value="9000" oninput="calcS1()"></div>
+          <div class="field"><label>Unidades Vendidas</label><input type="number" id="s1_vend" value="8000" oninput="calcS1()"></div>
+          <div class="field"><label>Costo Primo Unitario ($)</label><input type="number" id="s1_primo" value="10" oninput="calcS1()"></div>
+          <div class="field"><label>CIF Fijos Mensuales ($)</label><input type="number" id="s1_cif" value="18000" oninput="calcS1()"></div>
+        </div>
+        <div id="s1_out" class="result-highlight"></div>
+      </div>
+
+      <div class="card-box">
+        <h3>Simulador 2: Utilidad Operacional Mensual</h3>
+        <div class="input-grid">
+          <div class="field"><label>Unidades Vendidas</label><input type="number" id="s2_vend" value="9500" oninput="calcS2()"></div>
+          <div class="field"><label>Precio Venta Unit. ($)</label><input type="number" id="s2_pv" value="2500" oninput="calcS2()"></div>
+          <div class="field"><label>Costo Unitario ($)</label><input type="number" id="s2_cu" value="2000" oninput="calcS2()"></div>
+          <div class="field"><label>Comisión / Unidad ($)</label><input type="number" id="s2_com" value="150" oninput="calcS2()"></div>
+          <div class="field"><label>Gastos Admón ANUAL ($)</label><input type="number" id="s2_adm" value="1080000" oninput="calcS2()"></div>
+          <div class="field"><label>Gastos Ventas MENSUAL ($)</label><input type="number" id="s2_gvm" value="90000" oninput="calcS2()"></div>
+        </div>
+        <div id="s2_out" class="result-highlight"></div>
+      </div>
+
+      <div class="card-box">
+        <h3>Simulador 3: Sistema Periódico</h3>
+        <div class="input-grid">
+          <div class="field"><label>MPD ($)</label><input type="number" id="s3_mpd" value="40000" oninput="calcS3()"></div>
+          <div class="field"><label>MOD ($)</label><input type="number" id="s3_mod" value="40000" oninput="calcS3()"></div>
+          <div class="field"><label>CIF ($)</label><input type="number" id="s3_cif" value="25000" oninput="calcS3()"></div>
+          <div class="field"><label>IIPP ($)</label><input type="number" id="s3_iipp" value="12000" oninput="calcS3()"></div>
+          <div class="field"><label>IFPP ($)</label><input type="number" id="s3_ifpp" value="12000" oninput="calcS3()"></div>
+          <div class="field"><label>IIPT ($)</label><input type="number" id="s3_iipt" value="10000" oninput="calcS3()"></div>
+          <div class="field"><label>IFPT ($)</label><input type="number" id="s3_ifpt" value="12000" oninput="calcS3()"></div>
+        </div>
+        <div id="s3_out" class="result-highlight"></div>
+      </div>
+    </div>
+
+    <!-- 4. SIMULACRO PRACTICO -->
+    <div id="view-simulacro" class="view-section">
+      <div class="result-highlight" style="margin-bottom: 14px; text-align: center;" id="scoreBanner">
+        Puntaje actual: 0 / 8 correctas
+      </div>
+      <div id="quizContainer"></div>
+    </div>
+
+    <!-- 5. CONSEJOS EXAMEN -->
+    <div id="view-consejos" class="view-section">
+      <div class="card-box">
+        <h3>1. Ojo con las unidades producidas vs. vendidas</h3>
+        <p>En <strong>Costeo Absorbente</strong>, los CIF fijos siempre se dividen entre las <strong>unidades producidas</strong> para hallar el costo unitario, pero luego multiplicas ese costo unitario por las <strong>unidades vendidas</strong> para el Costo de Ventas.</p>
+      </div>
+      <div class="card-box">
+        <h3>2. Verifica la unidad de tiempo (Anual vs. Mensual)</h3>
+        <p>Si el problema pide la utilidad <em>del mes</em> pero te da un gasto fijo <em>anual</em> (como $1.080.000), divide entre 12 antes de restar.</p>
+      </div>
+      <div class="card-box">
+        <h3>3. Signos en el juego de inventarios</h3>
+        <p>Todo <strong>Inventario Inicial se SUMA</strong> (ya estaba disponible) y todo <strong>Inventario Final se RESTA</strong> (quedó en bodega sin venderse o sin terminarse).</p>
+      </div>
+      <div class="card-box">
+        <h3>4. No mezcles costos de producción con gastos operacionales</h3>
+        <p>Las comisiones de vendedores y los gastos de administración <strong>nunca</strong> entran al Costo de Ventas; se restan después de la Utilidad Bruta.</p>
+      </div>
+      <div class="card-box">
+        <h3>5. Diferencia Costo Primo vs. Costo de Conversión</h3>
+        <p><strong>Costo Primo</strong> = MPD + MOD (los directos). <strong>Costo de Conversión</strong> = MOD + CIF (lo que transforma la materia prima). Nota que la MOD está en ambos.</p>
+      </div>
+    </div>
+
+    <!-- 6. FORMULARIO COMPLETO -->
+    <div id="view-formulas" class="view-section">
+      <input type="text" id="formulaSearch" class="search-bar" placeholder="🔍 Buscar fórmula o sigla (ej. CIF, CPT, equilibrio, primo)..." oninput="renderFormulas()">
+      <div class="filter-pills">
+        <button class="pill active" onclick="setFormulaFilter('all', this)">Todas</button>
+        <button class="pill" onclick="setFormulaFilter('basicos', this)">Costos Básicos</button>
+        <button class="pill" onclick="setFormulaFilter('periodico', this)">Sistema Periódico</button>
+        <button class="pill" onclick="setFormulaFilter('absorbente', this)">Absorbente y Resultados</button>
+        <button class="pill" onclick="setFormulaFilter('equilibrio', this)">Punto Equilibrio</button>
+      </div>
+      <div id="formulasContainer"></div>
+    </div>
+
+    <!-- 7. ASISTENTE DE DUDAS -->
+    <div id="view-tutor" class="view-section">
+      <div class="card-box" style="margin-bottom: 10px;">
+        <h3>Asistente Rápido de Costos</h3>
+        <p>Selecciona una pregunta frecuente sobre tus capturas o escribe tu duda abajo:</p>
+      </div>
+      <div class="quick-qs">
+        <button class="quick-btn" onclick="askPreset('¿Por qué en el ejercicio 1 dividimos $18.000 entre 9.000 y no entre 8.000?')">¿Por qué ÷ 9.000 en el ej. 1?</button>
+        <button class="quick-btn" onclick="askPreset('¿Por qué las 10.000 unidades producidas no se usan en el ejercicio 3?')">¿Qué pasa con las 10.000 unid. del ej. 3?</button>
+        <button class="quick-btn" onclick="askPreset('¿Cuál es la diferencia entre IIPP, IFPP, IIPT e IFPT?')">¿Qué significan IIPP, IFPP, IIPT, IFPT?</button>
+        <button class="quick-btn" onclick="askPreset('¿Qué pasa con las 1.000 camisas que sobraron en el ejercicio 1?')">¿Dónde van las 1.000 camisas sobrantes?</button>
+      </div>
+      <div id="chatBox" class="chat-box">
+        <div class="msg bot">¡Hola! Tengo cargados tus 3 ejercicios de las capturas y todas las fórmulas del parcial. ¿Qué duda quieres aclarar?</div>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="userQuestion" placeholder="Escribe tu pregunta aquí..." onkeydown="if(event.key==='Enter') sendQuestion()">
+        <button class="btn-send" onclick="sendQuestion()">Enviar</button>
+      </div>
+    </div>
+
+    <footer>
+      Laboratorio Interactivo de Contabilidad de Costos • Listo para tu parcial
+    </footer>
+  </div>
+
+  <script>
+    function openSection(id, title) {
+      document.getElementById('menuView').style.display = 'none';
+      document.getElementById('subNav').classList.add('active');
+      document.getElementById('sectionTitleBar').textContent = title;
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('view-' + id);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showMenu() {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      document.getElementById('subNav').classList.remove('active');
+      document.getElementById('menuView').style.display = 'block';
+    }
+
+    // Simulators
+    function fmt(n) {
+      return '$' + Math.round(n).toLocaleString('es-CO');
+    }
+
+    function calcS1() {
+      const prod = parseFloat(document.getElementById('s1_prod').value) || 1;
+      const vend = parseFloat(document.getElementById('s1_vend').value) || 0;
+      const primo = parseFloat(document.getElementById('s1_primo').value) || 0;
+      const cif = parseFloat(document.getElementById('s1_cif').value) || 0;
+      const cifUnit = cif / prod;
+      const cu = primo + cifUnit;
+      const cv = vend * cu;
+      const invFinal = (prod - vend) * cu;
+      document.getElementById('s1_out').innerHTML =
+        `CIF fijo unitario: ${fmt(cifUnit)} | Costo unitario: ${fmt(cu)}<br>` +
+        `Costo de Ventas: ${fmt(cv)} | Inventario Final: ${fmt(invFinal)}`;
+    }
+
+    function calcS2() {
+      const vend = parseFloat(document.getElementById('s2_vend').value) || 0;
+      const pv = parseFloat(document.getElementById('s2_pv').value) || 0;
+      const cu = parseFloat(document.getElementById('s2_cu').value) || 0;
+      const com = parseFloat(document.getElementById('s2_com').value) || 0;
+      const admAnual = parseFloat(document.getElementById('s2_adm').value) || 0;
+      const gvm = parseFloat(document.getElementById('s2_gvm').value) || 0;
+      const ub = vend * (pv - cu);
+      const gastosOp = (vend * com) + (admAnual / 12) + gvm;
+      const uo = ub - gastosOp;
+      document.getElementById('s2_out').innerHTML =
+        `Utilidad Bruta: ${fmt(ub)} | Gastos Op. Mes: ${fmt(gastosOp)}<br>` +
+        `Utilidad Operacional del Mes: ${fmt(uo)}`;
+    }
+
+    function calcS3() {
+      const mpd = parseFloat(document.getElementById('s3_mpd').value) || 0;
+      const mod = parseFloat(document.getElementById('s3_mod').value) || 0;
+      const cif = parseFloat(document.getElementById('s3_cif').value) || 0;
+      const iipp = parseFloat(document.getElementById('s3_iipp').value) || 0;
+      const ifpp = parseFloat(document.getElementById('s3_ifpp').value) || 0;
+      const iipt = parseFloat(document.getElementById('s3_iipt').value) || 0;
+      const ifpt = parseFloat(document.getElementById('s3_ifpt').value) || 0;
+      const cProd = mpd + mod + cif;
+      const cpt = cProd + iipp - ifpp;
+      const cv = cpt + iipt - ifpt;
+      document.getElementById('s3_out').innerHTML =
+        `Costo Producción: ${fmt(cProd)} | CPT: ${fmt(cpt)}<br>` +
+        `Costo de Ventas: ${fmt(cv)}`;
+    }
+
+    // Quiz
+    const questions = [
+      {
+        q: "1. [Captura] Una empresa produce 9.000 camisas y vende 8.000. Cada camisa gasta $10 de costo primo (MPD + MOD) y los CIF fijos mensuales son $18.000. ¿Cuál es el Costo de Ventas bajo costeo absorbente?",
+        opts: ["A. $108.000", "B. $80.000", "C. $96.000"],
+        ans: 2,
+        exp: "CIF fijo unitario = $18.000 / 9.000 = $2. Costo unitario = $10 + $2 = $12. Costo de Ventas = 8.000 × $12 = $96.000."
+      },
+      {
+        q: "2. [Captura] Se produjeron 10.000 unidades y se vendieron 9.500 a $2.500 c/u (costo unitario: $2.000). Comisión: $150/unidad vendida; gastos admón fijos ANUALES: $1.080.000; gastos ventas fijos MENSUALES: $90.000. ¿Utilidad Operacional del mes?",
+        opts: ["A. $2.155.000", "B. $3.235.000", "C. $3.145.000"],
+        ans: 2,
+        exp: "Utilidad Bruta = 9.500 × $500 = $4.750.000. Gastos = (9.500 × $150) + ($1.080.000/12) + $90.000 = $1.605.000. Utilidad Op = $3.145.000."
+      },
+      {
+        q: "3. [Captura] En sistema periódico: MPD $40.000, MOD $40.000, CIF $25.000, IIPP $12.000, IFPP $12.000, IIPT $10.000 e IFPT $12.000. ¿Cuál es el Costo de Ventas?",
+        opts: ["A. $107.000", "B. $105.000", "C. $103.000"],
+        ans: 2,
+        exp: "Producción = $105.000. CPT = $105.000 + $12.000 - $12.000 = $105.000. Costo de Ventas = $105.000 + $10.000 - $12.000 = $103.000."
+      },
+      {
+        q: "4. ¿Cómo se calcula el Costo Primo?",
+        opts: ["A. MPD + CIF", "B. MPD + MOD", "C. MOD + CIF"],
+        ans: 1,
+        exp: "El Costo Primo agrupa los dos elementos directos del producto: Materia Prima Directa + Mano de Obra Directa."
+      },
+      {
+        q: "5. ¿Cómo se calcula el Costo de Conversión?",
+        opts: ["A. MOD + CIF", "B. MPD + MOD", "C. MPD + CIF"],
+        ans: 0,
+        exp: "El Costo de Conversión representa los costos necesarios para transformar la materia prima: MOD + CIF."
+      },
+      {
+        q: "6. En costeo absorbente, si se producen 5.000 unidades y se venden 4.000, ¿sobre qué base se reparten los CIF fijos?",
+        opts: ["A. Sobre las 4.000 vendidas", "B. Sobre las 5.000 producidas", "C. Sobre la diferencia (1.000)"],
+        ans: 1,
+        exp: "Los CIF fijos siempre se asignan a la totalidad de las unidades producidas en el período."
+      },
+      {
+        q: "7. En el Estado de Costos, el Inventario Final de Productos Terminados (IFPT):",
+        opts: ["A. Se suma al CPT", "B. Se resta al CPT", "C. No afecta el Costo de Ventas"],
+        ans: 1,
+        exp: "Lo que queda en el inventario final no se vendió, por lo tanto se resta para obtener el Costo de Ventas."
+      },
+      {
+        q: "8. Si el Precio de Venta es $100, el Costo Variable Unitario es $60 y los Costos Fijos son $20.000, ¿cuál es el Punto de Equilibrio?",
+        opts: ["A. 500 unidades", "B. 200 unidades", "C. 333 unidades"],
+        ans: 0,
+        exp: "PE = Costos Fijos / (PV - CVu) = $20.000 / ($100 - $60) = $20.000 / $40 = 500 unidades."
+      }
+    ];
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = questions.map((item, idx) => `
+        <div class="card-box">
+          <h3>${item.q}</h3>
+          ${item.opts.map((opt, oIdx) => `
+            <button class="quiz-option" id="q_${idx}_o_${oIdx}" onclick="checkAns(${idx}, ${oIdx})">${opt}</button>
+          `).join('')}
+          <div class="quiz-feedback" id="fb_${idx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkAns(qIdx, oIdx) {
+      if (answered.has(qIdx)) return;
+      answered.add(qIdx);
+      const item = questions[qIdx];
+      const fb = document.getElementById('fb_' + qIdx);
+      fb.style.display = 'block';
+      if (oIdx === item.ans) {
+        score++;
+        document.getElementById(`q_${qIdx}_o_${oIdx}`).classList.add('correct');
+        fb.style.background = '#dcfce7';
+        fb.style.color = '#14532d';
+        fb.innerHTML = '✅ <strong>¡Correcto!</strong> ' + item.exp;
+      } else {
+        document.getElementById(`q_${qIdx}_o_${oIdx}`).classList.add('wrong');
+        document.getElementById(`q_${qIdx}_o_${item.ans}`).classList.add('correct');
+        fb.style.background = '#fee2e2';
+        fb.style.color = '#7f1d1d';
+        fb.innerHTML = '❌ <strong>Incorrecto.</strong> ' + item.exp;
+      }
+      document.getElementById('scoreBanner').textContent = `Puntaje actual: ${score} / ${questions.length} correctas`;
+    }
+
+    // Formulas Catalog
+    const formulasData = [
+      { cat: 'basicos', name: 'Costo Primo', eq: 'Costo Primo = MPD + MOD', desc: 'Suma de los materiales directos y la mano de obra directa.' },
+      { cat: 'basicos', name: 'Costo de Conversión', eq: 'Costo de Conversión = MOD + CIF', desc: 'Costos necesarios para transformar la materia prima en producto terminado.' },
+      { cat: 'basicos', name: 'Costo Total de Producción', eq: 'C. Producción = MPD + MOD + CIF', desc: 'Total de costos incurridos en fábrica durante el período.' },
+      { cat: 'basicos', name: 'Costo Unitario de Producción', eq: 'Costo Unitario = Costo Total Producción ÷ Unidades Producidas', desc: 'Costo promedio de fabricar cada unidad.' },
+      { cat: 'basicos', name: 'Materia Prima Consumida', eq: 'MPD Consumida = Inv. Inicial MPD + Compras Netas − Inv. Final MPD', desc: 'Material directo efectivamente enviado a producción.' },
+      { cat: 'periodico', name: 'Costo de Productos Terminados (CPT)', eq: 'CPT = Costo de Producción + IIPP − IFPP', desc: 'Ajusta la producción del mes con los inventarios en proceso.' },
+      { cat: 'periodico', name: 'Costo de Ventas (Sistema Periódico)', eq: 'Costo de Ventas = CPT + IIPT − IFPT', desc: 'Fórmula exacta usada en tu ejercicio #4 de las capturas.' },
+      { cat: 'absorbente', name: 'CIF Fijo Unitario (Absorbente)', eq: 'CIF Fijo Unitario = CIF Fijos Totales ÷ Unidades Producidas', desc: 'Clave del ejercicio #1: siempre se divide entre las producidas.' },
+      { cat: 'absorbente', name: 'Costo Unitario Absorbente', eq: 'CU Absorbente = Costo Variable Unitario + CIF Fijo Unitario', desc: 'Incluye costos variables y fijos de producción.' },
+      { cat: 'absorbente', name: 'Costo de Ventas (Absorbente)', eq: 'Costo de Ventas = Unidades Vendidas × CU Absorbente', desc: 'Multiplica el costo absorbente por las unidades realmente vendidas.' },
+      { cat: 'absorbente', name: 'Utilidad Bruta', eq: 'Utilidad Bruta = Ingresos por Ventas − Costo de Ventas', desc: 'Margen después de cubrir el costo de fabricación.' },
+      { cat: 'absorbente', name: 'Utilidad Operacional', eq: 'Utilidad Operacional = Utilidad Bruta − Gastos Admón − Gastos Ventas', desc: 'Clave del ejercicio #3: recuerda pasar gastos anuales a mensuales (÷ 12).' },
+      { cat: 'equilibrio', name: 'Margen de Contribución Unitario (MCu)', eq: 'MCu = Precio de Venta Unitario − Costo Variable Unitario', desc: 'Lo que aporta cada unidad vendida para cubrir costos fijos.' },
+      { cat: 'equilibrio', name: 'Punto de Equilibrio en Unidades', eq: 'PE (unidades) = Costos Fijos Totales ÷ MCu', desc: 'Cantidad mínima a vender para no ganar ni perder.' },
+      { cat: 'equilibrio', name: 'Punto de Equilibrio en Pesos ($)', eq: 'PE ($) = Costos Fijos Totales ÷ (MCu ÷ Precio de Venta)', desc: 'Nivel de ingresos necesario para alcanzar el punto de equilibrio.' }
+    ];
+
+    let currentFilter = 'all';
+
+    function setFormulaFilter(cat, btn) {
+      currentFilter = cat;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderFormulas();
+    }
+
+    function renderFormulas() {
+      const q = (document.getElementById('formulaSearch').value || '').toLowerCase();
+      const filtered = formulasData.filter(f => {
+        const matchCat = currentFilter === 'all' || f.cat === currentFilter;
+        const matchText = f.name.toLowerCase().includes(q) || f.eq.toLowerCase().includes(q) || f.desc.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+      document.getElementById('formulasContainer').innerHTML = filtered.map(f => `
+        <div class="card-box">
+          <h3>${f.name}</h3>
+          <div class="formula-box">${f.eq}</div>
+          <p>${f.desc}</p>
+        </div>
+      `).join('') || '<p style="text-align:center;color:#6b7280;padding:20px;">No se encontraron fórmulas con ese filtro.</p>';
+    }
+
+    // Local Smart Tutor
+    function askPreset(text) {
+      document.getElementById('userQuestion').value = text;
+      sendQuestion();
+    }
+
+    function sendQuestion() {
+      const input = document.getElementById('userQuestion');
+      const q = input.value.trim();
+      if (!q) return;
+      const chat = document.getElementById('chatBox');
+      chat.innerHTML += `<div class="msg user">${q}</div>`;
+      input.value = '';
+
+      const ql = q.toLowerCase();
+      let reply = "Para resolver cualquier ejercicio del parcial recuerda este orden: 1) Verifica si los tiempos son mensuales o anuales; 2) En costeo absorbente divide CIF fijos entre unidades producidas; 3) En sistema periódico suma inventarios iniciales y resta inventarios finales.";
+
+      if (ql.includes('9.000') || ql.includes('8.000') || ql.includes('ejercicio 1') || ql.includes('camisa')) {
+        reply = "En el ejercicio de las camisas dividimos $18.000 entre <strong>9.000</strong> porque los CIF fijos se reparten entre toda la producción fabricada en el mes ($2 por camisa). Luego, como cada camisa cuesta $10 + $2 = $12, multiplicamos $12 por las <strong>8.000</strong> vendidas para hallar el Costo de Ventas ($96.000).";
+      } else if (ql.includes('10.000') || ql.includes('ejercicio 3') || ql.includes('anual') || ql.includes('operacional')) {
+        reply = "Las 10.000 unidades producidas son un dato distractor porque ya te dan el costo unitario listo ($2.000). Tanto las ventas (9.500 × $2.500), el costo de ventas (9.500 × $2.000) como las comisiones (9.500 × $150) se calculan sobre las <strong>9.500 unidades vendidas</strong>. Además, los $1.080.000 anuales se dividen entre 12 ($90.000/mes).";
+      } else if (ql.includes('iipp') || ql.includes('ifpp') || ql.includes('iipt') || ql.includes('ifpt') || ql.includes('sigla')) {
+        reply = "• <strong>IIPP:</strong> Inventario Inicial de Productos en Proceso (se suma).<br>• <strong>IFPP:</strong> Inventario Final de Productos en Proceso (se resta).<br>• <strong>IIPT:</strong> Inventario Inicial de Productos Terminados (se suma).<br>• <strong>IFPT:</strong> Inventario Final de Productos Terminados (se resta).";
+      } else if (ql.includes('1.000') || ql.includes('sobr')) {
+        reply = "Las 1.000 camisas que se produjeron pero no se vendieron (9.000 − 8.000) quedan en el <strong>Inventario Final de Productos Terminados</strong> en el Balance General, valoradas a su costo absorbente de $12 cada una ($12.000 en total).";
+      } else if (ql.includes('primo') || ql.includes('conversion') || ql.includes('conversión')) {
+        reply = "<strong>Costo Primo</strong> = MPD + MOD (materiales y mano de obra directa).<br><strong>Costo de Conversión</strong> = MOD + CIF (lo que cuesta transformar la materia prima).";
+      }
+
+      setTimeout(() => {
+        chat.innerHTML += `<div class="msg bot">${reply}</div>`;
+        chat.scrollTop = chat.scrollHeight;
+      }, 200);
+    }
+
+    // Init
+    calcS1();
+    calcS2();
+    calcS3();
+    renderQuiz();
+    renderFormulas();
+  </script>
+</body>
+</html>
